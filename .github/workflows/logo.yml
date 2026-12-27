@@ -1,0 +1,30 @@
+name: logo
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow numpy
+      - run: |
+          python3 - << 'PY'
+          from PIL import Image
+          import numpy as np
+          a=np.array(Image.open('logo.jpg').convert('RGB')).astype(np.float32)
+          bg=247.0
+          d=bg-a.min(axis=2)
+          alpha=np.clip(d/110.0,0,1)
+          alpha=np.where(d<8,0,alpha)
+          af=alpha[...,None]
+          color=np.where(af>0.01,(a-(1-af)*bg)/np.maximum(af,0.01),0)
+          out=np.dstack([np.clip(color,0,255),alpha*255]).astype(np.uint8)
+          Image.fromarray(out,'RGBA').save('logo.png')
+          PY
+      - run: |
+          git config user.name bot
+          git config user.email bot@github.com
+          git add logo.png
+          git commit -m "transparent logo" || exit 0
+          git push
