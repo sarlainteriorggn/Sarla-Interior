@@ -219,51 +219,75 @@
     </section>
 
     <section id="enquiry" class="section-alt">
-      <div class="container">
-        <div class="contact-box">
-          <div class="contact-header">
-            <h2>Project <span>Enquiry</span></h2>
+  <div class="container">
+    <div class="contact-box">
+      <div class="contact-header">
+        <h2>Project <span>Enquiry</span></h2>
+      </div>
+
+      <form
+        id="enquiryForm"
+        name="project-enquiry"
+        method="POST"
+        action="/?enquiry=sent#enquiry"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="project-enquiry" />
+        <p style="display:none;">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="clientName">Your Name</label>
+            <input id="clientName" name="clientName" type="text" required placeholder="Enter name" />
           </div>
 
-          <form id="enquiryForm">
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="clientName">Your Name</label>
-                <input id="clientName" name="clientName" type="text" required placeholder="Enter name" />
-              </div>
+          <div class="form-group">
+            <label for="clientPhone">Phone / WhatsApp</label>
+            <input id="clientPhone" name="clientPhone" type="tel" required placeholder="10-digit number" />
+          </div>
 
-              <div class="form-group">
-                <label for="clientPhone">Phone / WhatsApp</label>
-                <input id="clientPhone" name="clientPhone" type="tel" required placeholder="10-digit number" />
-              </div>
+          <div class="form-group full">
+            <label for="requirementType">Select Service / Product</label>
+            <select id="requirementType" name="requirementType">
+              <option value="Turnkey Interiors">Turnkey Interiors (Service)</option>
+              <option value="Space Planning & 3D Design">Space Planning &amp; 3D Design (Service)</option>
+              <option value="Renovation & Remodeling">Renovation &amp; Remodeling (Service)</option>
+              <option value="Modular Kitchens">Modular Kitchens (Product)</option>
+              <option value="Wardrobes & Closets">Wardrobes &amp; Closets (Product)</option>
+              <option value="TV Units & Wall Panels">TV Units &amp; Wall Panels (Product)</option>
+              <option value="Custom Furniture & False Ceiling">Custom Furniture &amp; False Ceiling (Product)</option>
+            </select>
+          </div>
 
-              <div class="form-group full">
-                <label for="requirementType">Select Service / Product</label>
-                <select id="requirementType" name="requirementType">
-                  <option value="Turnkey Interiors">Turnkey Interiors (Service)</option>
-                  <option value="Space Planning & 3D Design">Space Planning &amp; 3D Design (Service)</option>
-                  <option value="Renovation & Remodeling">Renovation &amp; Remodeling (Service)</option>
-                  <option value="Modular Kitchens">Modular Kitchens (Product)</option>
-                  <option value="Wardrobes & Closets">Wardrobes &amp; Closets (Product)</option>
-                  <option value="TV Units & Wall Panels">TV Units &amp; Wall Panels (Product)</option>
-                  <option value="Custom Furniture & False Ceiling">Custom Furniture &amp; False Ceiling (Product)</option>
-                </select>
-              </div>
-
-              <div class="form-group full">
-                <label for="projectDetails">Details / Area / Notes</label>
-                <textarea id="projectDetails" name="projectDetails" placeholder="Approximate area, timeline, or design notes..."></textarea>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn-gold">Send to Business WhatsApp</button>
-              <a id="formWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">Open Business Line</a>
-            </div>
-          </form>
+          <div class="form-group full">
+            <label for="projectDetails">Details / Area / Notes</label>
+            <textarea id="projectDetails" name="projectDetails" placeholder="Approximate area, timeline, or design notes..."></textarea>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold">Send Enquiry</button>
+          <a
+            id="formWhatsappBtn"
+            href="https://wa.me/917011919237?text=Hi%20Sarla%20Interior%2C%20I%20would%20like%20to%20discuss%20a%20project."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            Open Business Line
+          </a>
+        </div>
+
+        <p id="enquiryStatus" style="display:none; margin-top:12px; color:#EFD47F; font-size:14px;">
+          Thank you — your enquiry has been sent via email.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
   </main>
   
   <div
