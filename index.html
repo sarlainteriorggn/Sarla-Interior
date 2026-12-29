@@ -305,6 +305,7 @@
   </footer>
 
   <script>
+  (function () {
     const BUSINESS_LINE_NUMBER = "917011919237";
 
     function buildBusinessWhatsAppUrl(text) {
@@ -315,30 +316,68 @@
 
     const defaultMsg = "Hello Sarla Interior, I would like to enquire about your products and services.";
     const defaultUrl = buildBusinessWhatsAppUrl(defaultMsg);
-    document.getElementById("heroWhatsappBtn").href = defaultUrl;
-    document.getElementById("formWhatsappBtn").href = defaultUrl;
 
-    document.getElementById("enquiryForm").addEventListener("submit", function (e) {
+    const heroWa = document.getElementById("heroWhatsappBtn");
+    const formWa = document.getElementById("formWhatsappBtn");
+    if (heroWa) heroWa.href = defaultUrl;
+    if (formWa) formWa.href = defaultUrl;
+
+    const params = new URLSearchParams(window.location.search);
+    const status = document.getElementById("enquiryStatus");
+    if (params.get("enquiry") === "sent" && status) {
+      status.style.display = "block";
+    }
+
+    const form = document.getElementById("enquiryForm");
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = document.getElementById("clientName").value.trim();
-      const phone = document.getElementById("clientPhone").value.trim();
-      const type = document.getElementById("requirementType").value;
-      const details = document.getElementById("projectDetails").value.trim();
 
-      const msg =
-        "Sarla Interior Enquiry\n" +
-        "Name: " + name + "\n" +
-        "Phone: " + phone + "\n" +
-        "Requirement: " + type + "\n" +
-        "Details: " + (details || "N/A");
-
-      const url = buildBusinessWhatsAppUrl(msg);
-      if (url === "#enquiry") {
-        alert(".");
-        return;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn ? submitBtn.textContent : "Send Enquiry";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
       }
-      window.open(url, "_blank", "noopener");
+
+      const formData = new FormData(form);
+      if (!formData.get("form-name")) {
+        formData.set("form-name", form.getAttribute("name") || "project-enquiry");
+      }
+
+      const body = new URLSearchParams();
+      for (const [key, value] of formData.entries()) {
+        body.append(key, value);
+      }
+
+      fetch(form.getAttribute("action") || "/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString()
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Submit failed");
+          form.reset();
+          if (status) {
+            status.textContent = "Thank you — your enquiry has been sent via email.";
+            status.style.display = "block";
+          }
+        })
+        .catch(function () {
+          if (status) {
+            status.textContent = "Could not send right now. Please try Open Business Line or email directly.";
+            status.style.display = "block";
+          }
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        });
     });
-  </script>
+  })();
+</script>
 </body>
 </html>
