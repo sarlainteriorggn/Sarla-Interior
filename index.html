@@ -161,135 +161,132 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">Residential &amp; Commercial</div>
-        <h1>Timeless Spaces Crafted by <span>Sarla Interior</span></h1>
-        <p>End-to-end interior services and custom-built products tailored to your space and budget.</p>
-        <div class="btn-group">
-          <a href="#enquiry" class="btn btn-gold">Send Enquiry</a>
-          <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Business Line</a>
-        </div>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Residential &amp; Commercial</div>
+      <h1>Timeless Spaces Crafted by <span>Sarla Interior</span></h1>
+      <p>End-to-end interior services and custom-built products tailored to your space and budget.</p>
+      <div class="btn-group">
+        <a href="#enquiry" class="btn btn-gold">Send Enquiry</a>
+        <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Business Line</a>
       </div>
-    </section>
-
-    <section id="services">
-      <div class="container">
-        <div class="section-title">
-          <div class="section-tag">What We Do</div>
-          <h2>Our <span>Services</span></h2>
-          <p>Design, planning, and execution under one roof.</p>
-        </div>
-        <div class="grid">
-          <div class="card"><h3>Turnkey Interiors</h3><p>Complete design, material procurement, site supervision, and handover.</p></div>
-          <div class="card"><h3>Space Planning &amp; 3D Design</h3><p>Layouts and visual concepts before execution begins.</p></div>
-          <div class="card"><h3>Renovation &amp; Remodeling</h3><p>Upgrades across existing spaces with clean finishing.</p></div>
-          <div class="card"><h3>Consultation &amp; Supervision</h3><p>Material guidance, budget planning, and quality checks.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="products" class="section-alt">
-      <div class="container">
-        <div class="section-title">
-          <div class="section-tag">What We Build</div>
-          <h2>Our <span>Products</span></h2>
-          <p>Custom-made interior elements built for daily durability.</p>
-        </div>
-        <div class="grid">
-          <div class="card"><h3>Modular Kitchens</h3><p>Layouts with smart storage and durable hardware.</p></div>
-          <div class="card"><h3>Wardrobes &amp; Closets</h3><p>Sliding and hinged storage with custom organizers.</p></div>
-          <div class="card"><h3>TV Units &amp; Wall Panels</h3><p>Entertainment units and fluted accent walls.</p></div>
-          <div class="card"><h3>Custom Furniture &amp; False Ceiling</h3><p>Bespoke pieces and modern ceiling layouts.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="process">
-      <div class="container">
-        <div class="section-title">
-          <h2>How We <span>Work</span></h2>
-          <p>Clear steps from first call to final handover.</p>
-        </div>
-        <div class="grid">
-          <div class="card"><div class="step-num">01</div><h3>Consultation</h3><p>Understand requirements, scope, and budget.</p></div>
-          <div class="card"><div class="step-num">02</div><h3>Design &amp; 3D Plan</h3><p>Approve layouts and material finishes upfront.</p></div>
-          <div class="card"><div class="step-num">03</div><h3>Execution &amp; Handover</h3><p>Checked on-site work until completion.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="enquiry" class="section-alt">
-  <div class="container">
-    <div class="contact-box">
-      <div class="contact-header">
-        <h2>Project <span>Enquiry</span></h2>
-      </div>
-
-      <form
-        id="enquiryForm"
-        name="project-enquiry"
-        method="POST"
-        action="/?enquiry=sent#enquiry"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-      >
-        <input type="hidden" name="form-name" value="project-enquiry" />
-        <p style="display:none;">
-          <label>Don't fill this out: <input name="bot-field" /></label>
-        </p>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="clientName">Your Name</label>
-            <input id="clientName" name="clientName" type="text" required placeholder="Enter name" />
-          </div>
-
-          <div class="form-group">
-            <label for="clientPhone">Phone / WhatsApp</label>
-            <input id="clientPhone" name="clientPhone" type="tel" required placeholder="10-digit number" />
-          </div>
-
-          <div class="form-group full">
-            <label for="requirementType">Select Service / Product</label>
-            <select id="requirementType" name="requirementType">
-              <option value="Turnkey Interiors">Turnkey Interiors (Service)</option>
-              <option value="Space Planning & 3D Design">Space Planning &amp; 3D Design (Service)</option>
-              <option value="Renovation & Remodeling">Renovation &amp; Remodeling (Service)</option>
-              <option value="Modular Kitchens">Modular Kitchens (Product)</option>
-              <option value="Wardrobes & Closets">Wardrobes &amp; Closets (Product)</option>
-              <option value="TV Units & Wall Panels">TV Units &amp; Wall Panels (Product)</option>
-              <option value="Custom Furniture & False Ceiling">Custom Furniture &amp; False Ceiling (Product)</option>
-            </select>
-          </div>
-
-          <div class="form-group full">
-            <label for="projectDetails">Details / Area / Notes</label>
-            <textarea id="projectDetails" name="projectDetails" placeholder="Approximate area, timeline, or design notes..."></textarea>
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-gold">Send Enquiry</button>
-          <a
-            id="formWhatsappBtn"
-            href="https://wa.me/917011919237?text=Hi%20Sarla%20Interior%2C%20I%20would%20like%20to%20discuss%20a%20project."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
-          >
-            Open Business Line
-          </a>
-        </div>
-
-        <p id="enquiryStatus" style="display:none; margin-top:12px; color:#EFD47F; font-size:14px;">
-          Thank you — your enquiry has been sent via email.
-        </p>
-      </form>
     </div>
-  </div>
-</section>
-  </main>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <div class="section-tag">What We Do</div>
+        <h2>Our <span>Services</span></h2>
+        <p>Design, planning, and execution under one roof.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Turnkey Interiors</h3><p>Complete design, material procurement, site supervision, and handover.</p></div>
+        <div class="card"><h3>Space Planning &amp; 3D Design</h3><p>Layouts and visual concepts before execution begins.</p></div>
+        <div class="card"><h3>Renovation &amp; Remodeling</h3><p>Upgrades across existing spaces with clean finishing.</p></div>
+        <div class="card"><h3>Consultation &amp; Supervision</h3><p>Material guidance, budget planning, and quality checks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="section-alt">
+    <div class="container">
+      <div class="section-title">
+        <div class="section-tag">What We Build</div>
+        <h2>Our <span>Products</span></h2>
+        <p>Custom-made interior elements built for daily durability.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Modular Kitchens</h3><p>Layouts with smart storage and durable hardware.</p></div>
+        <div class="card"><h3>Wardrobes &amp; Closets</h3><p>Sliding and hinged storage with custom organizers.</p></div>
+        <div class="card"><h3>TV Units &amp; Wall Panels</h3><p>Entertainment units and fluted accent walls.</p></div>
+        <div class="card"><h3>Custom Furniture &amp; False Ceiling</h3><p>Bespoke pieces and modern ceiling layouts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-title">
+        <h2>How We <span>Work</span></h2>
+        <p>Clear steps from first call to final handover.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="step-num">01</div><h3>Consultation</h3><p>Understand requirements, scope, and budget.</p></div>
+        <div class="card"><div class="step-num">02</div><h3>Design &amp; 3D Plan</h3><p>Approve layouts and material finishes upfront.</p></div>
+        <div class="card"><div class="step-num">03</div><h3>Execution &amp; Handover</h3><p>Checked on-site work until completion.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquiry" class="section-alt">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-header">
+          <h2>Project <span>Enquiry</span></h2>
+        </div>
+
+        <form
+          id="enquiryForm"
+          name="project-enquiry"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="project-enquiry" />
+          <input type="hidden" name="bot-field" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="clientName">Your Name</label>
+              <input id="clientName" name="clientName" type="text" required placeholder="Enter name" />
+            </div>
+
+            <div class="form-group">
+              <label for="clientPhone">Phone / WhatsApp</label>
+              <input id="clientPhone" name="clientPhone" type="tel" required placeholder="10-digit number" />
+            </div>
+
+            <div class="form-group full">
+              <label for="requirementType">Select Service / Product</label>
+              <select id="requirementType" name="requirementType">
+                <option value="Turnkey Interiors">Turnkey Interiors (Service)</option>
+                <option value="Space Planning & 3D Design">Space Planning &amp; 3D Design (Service)</option>
+                <option value="Renovation & Remodeling">Renovation &amp; Remodeling (Service)</option>
+                <option value="Modular Kitchens">Modular Kitchens (Product)</option>
+                <option value="Wardrobes & Closets">Wardrobes &amp; Closets (Product)</option>
+                <option value="TV Units & Wall Panels">TV Units &amp; Wall Panels (Product)</option>
+                <option value="Custom Furniture & False Ceiling">Custom Furniture &amp; False Ceiling (Product)</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="projectDetails">Details / Area / Notes</label>
+              <textarea id="projectDetails" name="projectDetails" placeholder="Approximate area, timeline, or design notes..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold">Send Enquiry</button>
+            <a
+              id="formWhatsappBtn"
+              href="https://wa.me/917011919237?text=Hi%20Sarla%20Interior%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Open Business Line
+            </a>
+          </div>
+
+          <p id="enquiryStatus" style="display:none; margin-top:12px; color:#EFD47F; font-size:14px;">
+            Thank you — your enquiry has been sent via email.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
   
   <div
   class="footer-links-col"
@@ -352,22 +349,24 @@
         body.append(key, value);
       }
 
-      fetch(form.getAttribute("action") || "/", {
+      const endpoint = window.location.pathname || "/";
+
+      fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString()
       })
         .then(function (res) {
-          if (!res.ok) throw new Error("Submit failed");
+          if (!res.ok) throw new Error("HTTP " + res.status);
           form.reset();
           if (status) {
             status.textContent = "Thank you — your enquiry has been sent via email.";
             status.style.display = "block";
           }
         })
-        .catch(function () {
+        .catch(function (err) {
           if (status) {
-            status.textContent = "Could not send right now. Please try Open Business Line or email directly.";
+            status.textContent = "Could not send right now (" + err.message + "). Please try Open Business Line or email directly.";
             status.style.display = "block";
           }
         })
