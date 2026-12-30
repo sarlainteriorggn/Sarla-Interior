@@ -211,29 +211,85 @@
     <div class="section-title">
       <div class="section-tag">City Planning</div>
       <h2>Gurugram <span>Master Plan 2031</span></h2>
-      <p>Click on the map below to view or zoom into the full high-resolution version.</p>
+      <p>Tap the map to view the full-resolution plan on this page.</p>
     </div>
 
     <div style="text-align:center;">
-      <a
-        href="gurugram-master-plan-2031-big.jpg"
-        target="_blank"
-        rel="noopener"
-        title="Click to open full-size Gurugram Master Plan 2031"
-        style="display:inline-block; max-width:100%;"
+      <button
+        type="button"
+        id="openMasterPlanBtn"
+        style="background:none; border:none; padding:0; cursor:zoom-in; max-width:100%;"
       >
         <img
           src="gurugram-master-plan-2031-small.png"
           alt="Gurugram Master Plan 2031 Map"
-          style="width:100%; max-width:850px; height:auto; border-radius:12px; border:1px solid #CEA552; cursor:zoom-in;"
+          style="width:100%; max-width:850px; height:auto; border-radius:12px; border:1px solid #CEA552; display:block;"
         />
-      </a>
+      </button>
       <p style="margin-top:10px; color:#EFD47F; font-size:13px;">
-        Tap or click the map to open the high-resolution image in a new tab.
+        Click or tap the map to zoom in.
       </p>
     </div>
   </div>
 </section>
+
+<!-- Fullscreen Viewer Modal -->
+<div
+  id="masterPlanModal"
+  style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.92); padding:16px; overflow:auto;"
+>
+  <div style="max-width:1200px; margin:0 auto; position:relative;">
+    <button
+      type="button"
+      id="closeMasterPlanBtn"
+      style="position:sticky; top:0; float:right; z-index:2; padding:8px 14px; border-radius:999px; border:1px solid #CEA552; background:#111; color:#EFD47F; font-size:14px; cursor:pointer;"
+    >
+      Close ✕
+    </button>
+
+    <img
+      id="masterPlanBigImg"
+      data-src="gurugram-master-plan-2031-big.jpg"
+      alt="Gurugram Master Plan 2031 Full Map"
+      style="display:block; width:100%; max-width:none; height:auto; border-radius:10px; margin-top:12px;"
+    />
+  </div>
+</div>
+
+<script>
+  (function () {
+    const openBtn = document.getElementById("openMasterPlanBtn");
+    const closeBtn = document.getElementById("closeMasterPlanBtn");
+    const modal = document.getElementById("masterPlanModal");
+    const bigImg = document.getElementById("masterPlanBigImg");
+
+    if (!openBtn || !closeBtn || !modal || !bigImg) return;
+
+    openBtn.addEventListener("click", function () {
+      if (!bigImg.getAttribute("src")) {
+        bigImg.setAttribute("src", bigImg.getAttribute("data-src"));
+      }
+      modal.style.display = "block";
+      document.body.style.overflow = "hidden";
+    });
+
+    function closeModal() {
+      modal.style.display = "none";
+      document.body.style.overflow = "";
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.style.display === "block") {
+        closeModal();
+      }
+    });
+  })();
+</script>
 
     <section>
       <h2>Start Your Gurugram Project</h2>
