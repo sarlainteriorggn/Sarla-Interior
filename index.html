@@ -118,19 +118,39 @@
   header .container,
   .navbar,
   nav {
-    flex-wrap: wrap;
-    gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .nav-links a:not([href*="gurugram"]),
+  nav ul li:not(:has(a[href*="gurugram"])) {
+    display: none !important;
   }
 
   .nav-links,
   nav ul {
     display: flex !important;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-    width: 100%;
-    padding: 0;
+    align-items: center;
     margin: 0;
+    padding: 0;
+    width: auto;
+  }
+
+  .nav-links a[href*="gurugram"],
+  nav a[href*="gurugram"] {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border: 1px solid #CEA552;
+    border-radius: 999px;
+    color: #EFD47F;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
   }
 }
     img[src*="logo"] {
