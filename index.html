@@ -1262,7 +1262,11 @@
 </div>
 
 <script>
+  const PC_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxcngY3_2NTZE3AqhqEgVEwJyOxw_1zbZKWRj0miHdab3rXOktTwJd5OEehxq4c4kMn_A/exec';
+
   let activePcTab = 'wardrobe';
+  let pcLatest = { meta: '', total: 0, waMsg: '' };
+  let pcSentOnce = false;
 
   function pcINR(n) {
     return '₹' + Math.round(n).toLocaleString('en-IN');
@@ -1281,6 +1285,7 @@
 
   function switchPcTab(tab, btn) {
     activePcTab = tab;
+    pcSentOnce = false;
     document.querySelectorAll('.pc-tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.pc-pane').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
@@ -1296,13 +1301,59 @@
     else if (activePcTab === 'ceiling') calcCeiling();
     else if (activePcTab === 'flooring') calcFlooring();
     else if (activePcTab === 'paint_tv') calcPaintTv();
+
+    const box = document.getElementById('pcPriceBox');
+    const chk = document.getElementById('pcCheckPriceHere');
+    if (box && chk) {
+      box.style.display = chk.checked ? 'block' : 'none';
+    }
+  }
+
+  function logToGoogleSheet(eventType) {
+    if (!PC_SHEET_URL || PC_SHEET_URL.includes('REPLACE_WITH_YOUR_URL')) return;
+    if (eventType === 'checked_price_here' && pcSentOnce) return;
+
+    const payload = {
+      event: eventType,
+      department: activePcTab,
+      details: pcLatest.meta || '',
+      estimate: pcLatest.total || 0,
+      page: location.href
+    };
+
+    fetch(PC_SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+
+    if (eventType === 'checked_price_here') pcSentOnce = true;
+  }
+
+  function onCheckPriceHere() {
+    const chk = document.getElementById('pcCheckPriceHere');
+    const box = document.getElementById('pcPriceBox');
+    const isChecked = !!(chk && chk.checked);
+
+    if (box) box.style.display = isChecked ? 'block' : 'none';
+    if (isChecked) {
+      runActiveCalc();
+      logToGoogleSheet('checked_price_here');
+    }
   }
 
   function setPcOutput(meta, total, waMsg) {
-    document.getElementById('pcMeta').textContent = meta;
-    document.getElementById('pcPrice').textContent = pcINR(total);
-    document.getElementById('pcWaBtn').href =
-      'https://wa.me/917011919237?text=' + encodeURIComponent(waMsg);
+    pcLatest = { meta, total, waMsg };
+    const metaEl = document.getElementById('pcMeta');
+    const priceEl = document.getElementById('pcPrice');
+    const waEl = document.getElementById('pcWaBtn');
+
+    if (metaEl) metaEl.textContent = meta;
+    if (priceEl) priceEl.textContent = pcINR(total);
+    if (waEl) {
+      waEl.href = 'https://wa.me/917011919237?text=' + encodeURIComponent(waMsg);
+    }
   }
 
   // 1. Wardrobe
@@ -1423,6 +1474,12 @@
     const msg = `Hi Sarla Interior, I checked the Painting & TV Unit Calculator:\n• Paint Area: ${area} sq.ft (${pName})\n• TV Unit: ${tvName}\n• Accent Texture Wall: ${texCost ? 'Yes' : 'No'}\n• Estimate: ${pcINR(total)} (before GST)`;
     setPcOutput(`Paint Area: ${area} sq.ft · Rate: ${pcINR(rate)}/sq.ft`, total, msg);
   }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('pcWaBtn')?.addEventListener('click', () => {
+      logToGoogleSheet('whatsapp_clicked');
+    });
+  });
 </script>
 </body>
 </html>
