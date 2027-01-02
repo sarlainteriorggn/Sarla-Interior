@@ -405,5 +405,293 @@
     });
   })();
 </script>
+  <!-- Floating Wardrobe Calculator Widget -->
+<style>
+  /* Floating Button */
+  .fab-calc {
+    position: fixed;
+    bottom: 22px;
+    left: 22px; /* Right mein WhatsApp button ho to yeh left mein perfect rahega */
+    z-index: 999;
+    background: linear-gradient(135deg, #CEA552, #EFD47F);
+    color: #000000;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(206, 165, 82, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .fab-calc:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(206, 165, 82, 0.5);
+  }
+
+  /* Popup Backdrop */
+  .calc-modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .calc-modal-bg.open {
+    display: flex;
+  }
+
+  /* Popup Box */
+  .calc-modal {
+    background: #0b0b0d;
+    border: 1px solid rgba(206, 165, 82, 0.4);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    color: #f5f5f5;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+    position: relative;
+  }
+  .calc-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(206, 165, 82, 0.2);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .calc-modal-header h3 {
+    margin: 0;
+    color: #EFD47F;
+    font-size: 18px;
+  }
+  .calc-close {
+    background: transparent;
+    border: 1px solid rgba(206, 165, 82, 0.35);
+    color: #EFD47F;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .calc-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .calc-field {
+    margin-bottom: 12px;
+  }
+  .calc-field label {
+    display: block;
+    font-size: 12px;
+    color: #EFD47F;
+    margin-bottom: 4px;
+  }
+  .calc-field input,
+  .calc-field select {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(206, 165, 82, 0.28);
+    background: #141418;
+    color: #f5f5f5;
+    font-size: 13.5px;
+  }
+  .calc-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    padding: 7px 10px;
+    background: #111115;
+    border: 1px solid rgba(206, 165, 82, 0.18);
+    border-radius: 7px;
+    margin-bottom: 7px;
+    cursor: pointer;
+  }
+  .calc-check input {
+    accent-color: #CEA552;
+    margin-right: 6px;
+  }
+  .calc-result {
+    background: #050506;
+    border: 1px solid rgba(206, 165, 82, 0.3);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    margin: 14px 0 12px;
+  }
+  .calc-result-small {
+    font-size: 12px;
+    color: #b0b0b8;
+  }
+  .calc-result-price {
+    font-size: 26px;
+    font-weight: 700;
+    color: #CEA552;
+    margin: 2px 0;
+  }
+  .calc-wa-btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #CEA552, #EFD47F);
+    color: #000000;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+  @media (max-width: 480px) {
+    .fab-calc {
+      bottom: 16px;
+      left: 16px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+    }
+  }
+</style>
+
+<!-- Floating Trigger Button -->
+<button class="fab-calc" type="button" onclick="openWardrobeCalc()">
+  <span>📐</span> Wardrobe Price
+</button>
+
+<!-- Popup Modal -->
+<div class="calc-modal-bg" id="wCalcModal" onclick="if(event.target === this) closeWardrobeCalc()">
+  <div class="calc-modal">
+    <div class="calc-modal-header">
+      <h3>Wardrobe Price Calculator</h3>
+      <button class="calc-close" type="button" onclick="closeWardrobeCalc()">&times;</button>
+    </div>
+
+    <div class="calc-row-2">
+      <div class="calc-field">
+        <label for="wcWidth">Width (ft)</label>
+        <input type="number" id="wcWidth" value="6" min="2" max="30" step="0.5" oninput="runFloatingCalc()" />
+      </div>
+      <div class="calc-field">
+        <label for="wcHeight">Height (ft)</label>
+        <input type="number" id="wcHeight" value="7" min="3" max="12" step="0.5" oninput="runFloatingCalc()" />
+      </div>
+    </div>
+
+    <div class="calc-field">
+      <label for="wcType">Shutter Type</label>
+      <select id="wcType" onchange="runFloatingCalc()">
+        <option value="0">Hinged / Openable</option>
+        <option value="250">Sliding (+₹250/sq.ft)</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label for="wcMat">Core Material</label>
+      <select id="wcMat" onchange="runFloatingCalc()">
+        <option value="1100">Commercial / MDF (₹1,100/sq.ft)</option>
+        <option value="1400" selected>BWR Plywood (₹1,400/sq.ft)</option>
+        <option value="1700">HDHMR / Marine BWP (₹1,700/sq.ft)</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label for="wcFin">Shutter Finish</label>
+      <select id="wcFin" onchange="runFloatingCalc()">
+        <option value="0" selected>Laminate (Included)</option>
+        <option value="350">Membrane / Veneer (+₹350/sq.ft)</option>
+        <option value="550">Acrylic (+₹550/sq.ft)</option>
+        <option value="750">PU / Profile Glass (+₹750/sq.ft)</option>
+      </select>
+    </div>
+
+    <label class="calc-check">
+      <span><input type="checkbox" id="wcLoft" onchange="runFloatingCalc()" /> Loft Storage (2 ft)</span>
+      <span id="wcLoftTxt" style="color:#b0b0b8;">+₹12,600</span>
+    </label>
+    <label class="calc-check">
+      <span><input type="checkbox" id="wcDrawers" onchange="runFloatingCalc()" /> 2 Soft-Close Drawers</span>
+      <span style="color:#b0b0b8;">+₹7,000</span>
+    </label>
+    <label class="calc-check">
+      <span><input type="checkbox" id="wcLights" onchange="runFloatingCalc()" /> LED Sensor Lights</span>
+      <span style="color:#b0b0b8;">+₹6,500</span>
+    </label>
+
+    <div class="calc-result">
+      <div class="calc-result-small" id="wcAreaTxt">Area: 42.0 sq.ft · Rate: ₹1,400/sq.ft</div>
+      <div class="calc-result-price" id="wcTotalTxt">₹58,800</div>
+      <div class="calc-result-small">Approx. before GST · Final quote after site visit</div>
+    </div>
+
+    <a id="wcWaLink" href="#" target="_blank" rel="noopener noreferrer" class="calc-wa-btn">
+      Get Exact Quote on WhatsApp
+    </a>
+  </div>
+</div>
+
+<script>
+  function openWardrobeCalc() {
+    document.getElementById('wCalcModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    runFloatingCalc();
+  }
+  function closeWardrobeCalc() {
+    document.getElementById('wCalcModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function wcINR(n) {
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+  function runFloatingCalc() {
+    const w = parseFloat(document.getElementById('wcWidth').value) || 0;
+    const h = parseFloat(document.getElementById('wcHeight').value) || 0;
+    const typeAdd = parseFloat(document.getElementById('wcType').value) || 0;
+    const mat = parseFloat(document.getElementById('wcMat').value) || 0;
+    const finAdd = parseFloat(document.getElementById('wcFin').value) || 0;
+
+    const area = w * h;
+    const rate = mat + typeAdd + finAdd;
+    const base = area * rate;
+
+    const loftAmt = Math.round((w * 2) * (mat * 0.75));
+    document.getElementById('wcLoftTxt').textContent = '+' + wcINR(loftAmt);
+
+    let extra = 0;
+    const addons = [];
+    if (document.getElementById('wcLoft').checked) { extra += loftAmt; addons.push('Loft'); }
+    if (document.getElementById('wcDrawers').checked) { extra += 7000; addons.push('2 Soft-Close Drawers'); }
+    if (document.getElementById('wcLights').checked) { extra += 6500; addons.push('LED Lights'); }
+
+    const total = base + extra;
+    document.getElementById('wcAreaTxt').textContent = `Area: ${area.toFixed(1)} sq.ft · Rate: ${wcINR(rate)}/sq.ft`;
+    document.getElementById('wcTotalTxt').textContent = wcINR(total);
+
+    const msg = [
+      'Hi Sarla Interior, I checked the Wardrobe Calculator on your website:',
+      `• Size: ${w} × ${h} ft (${area.toFixed(1)} sq.ft)`,
+      `• Rate: ${wcINR(rate)}/sq.ft`,
+      addons.length ? `• Add-ons: ${addons.join(', ')}` : '• Add-ons: None',
+      `• Estimate: ${wcINR(total)} (before GST)`
+    ].join('\n');
+
+    document.getElementById('wcWaLink').href =
+      'https://wa.me/917011919237?text=' + encodeURIComponent(msg);
+  }
+</script>
 </body>
 </html>
