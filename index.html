@@ -777,7 +777,223 @@
   }
 </style>
 
-<!-- Floating Button -->
+<!-- All-in-One Multi-Department Floating Price Calculator Widget -->
+<style>
+  /* Floating Button */
+  .fab-price-calc {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 999;
+    background: linear-gradient(135deg, #CEA552, #EFD47F);
+    color: #000000;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(206, 165, 82, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .fab-price-calc:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(206, 165, 82, 0.5);
+  }
+
+  /* Backdrop */
+  .pc-modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .pc-modal-bg.open {
+    display: flex;
+  }
+
+  /* Modal Box */
+  .pc-modal {
+    background: #0b0b0d;
+    border: 1px solid rgba(206, 165, 82, 0.42);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 20px;
+    color: #f5f5f5;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 14px 42px rgba(0, 0, 0, 0.9);
+  }
+  .pc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(206, 165, 82, 0.2);
+  }
+  .pc-header h3 {
+    margin: 0;
+    color: #EFD47F;
+    font-size: 18px;
+  }
+  .pc-close {
+    background: transparent;
+    border: 1px solid rgba(206, 165, 82, 0.35);
+    color: #EFD47F;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /* Department Tabs (Scrollable Pills) */
+  .pc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    background: #050506;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(206, 165, 82, 0.22);
+  }
+  .pc-tab {
+    background: #121216;
+    border: 1px solid rgba(206, 165, 82, 0.15);
+    color: #b0b0b8;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .pc-tab:hover {
+    color: #EFD47F;
+    border-color: rgba(206, 165, 82, 0.4);
+  }
+  .pc-tab.active {
+    background: linear-gradient(135deg, #CEA552, #EFD47F);
+    color: #000000;
+    border-color: transparent;
+  }
+
+  .pc-pane {
+    display: none;
+  }
+  .pc-pane.active {
+    display: block;
+  }
+
+  .pc-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .pc-field {
+    margin-bottom: 11px;
+  }
+  .pc-field label {
+    display: block;
+    font-size: 12px;
+    color: #EFD47F;
+    margin-bottom: 4px;
+  }
+  .pc-field input,
+  .pc-field select {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(206, 165, 82, 0.28);
+    background: #141418;
+    color: #f5f5f5;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .pc-field input:focus,
+  .pc-field select:focus {
+    border-color: #CEA552;
+  }
+
+  .pc-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    padding: 7px 10px;
+    background: #111115;
+    border: 1px solid rgba(206, 165, 82, 0.18);
+    border-radius: 7px;
+    margin-bottom: 7px;
+    cursor: pointer;
+  }
+  .pc-check input {
+    accent-color: #CEA552;
+    margin-right: 6px;
+  }
+
+  .pc-result {
+    background: #050506;
+    border: 1px solid rgba(206, 165, 82, 0.32);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    margin: 14px 0 12px;
+  }
+  .pc-res-meta {
+    font-size: 12px;
+    color: #b0b0b8;
+  }
+  .pc-res-price {
+    font-size: 27px;
+    font-weight: 700;
+    color: #CEA552;
+    margin: 2px 0;
+  }
+  .pc-wa-btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #CEA552, #EFD47F);
+    color: #000000;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 480px) {
+    .fab-price-calc {
+      bottom: 16px;
+      left: 16px;
+      padding: 10px 15px;
+      font-size: 12.5px;
+    }
+    .pc-tab {
+      font-size: 11.5px;
+      padding: 6px 8px;
+    }
+  }
+</style>
+
+<!-- Floating Trigger Button -->
 <button class="fab-price-calc" type="button" onclick="openPriceCalc()">
   <span>🧮</span> Price Calculator
 </button>
@@ -786,18 +1002,22 @@
 <div class="pc-modal-bg" id="pcModal" onclick="if(event.target === this) closePriceCalc()">
   <div class="pc-modal">
     <div class="pc-header">
-      <h3>Price Calculator</h3>
+      <h3>Interior Price Calculator</h3>
       <button class="pc-close" type="button" onclick="closePriceCalc()">&times;</button>
     </div>
 
     <!-- Department Tabs -->
     <div class="pc-tabs">
-      <button type="button" class="pc-tab active" data-tab="wardrobe" onclick="switchPcTab('wardrobe', this)">Wardrobe</button>
-      <button type="button" class="pc-tab" data-tab="kitchen" onclick="switchPcTab('kitchen', this)">Kitchen</button>
-      <button type="button" class="pc-tab" data-tab="fullhome" onclick="switchPcTab('fullhome', this)">Full Interior</button>
+      <button type="button" class="pc-tab active" onclick="switchPcTab('wardrobe', this)">Wardrobe</button>
+      <button type="button" class="pc-tab" onclick="switchPcTab('kitchen', this)">Kitchen</button>
+      <button type="button" class="pc-tab" onclick="switchPcTab('fullhome', this)">Full Home</button>
+      <button type="button" class="pc-tab" onclick="switchPcTab('panelling', this)">Wall Panelling</button>
+      <button type="button" class="pc-tab" onclick="switchPcTab('ceiling', this)">False Ceiling</button>
+      <button type="button" class="pc-tab" onclick="switchPcTab('flooring', this)">Flooring</button>
+      <button type="button" class="pc-tab" onclick="switchPcTab('paint_tv', this)">Painting &amp; TV</button>
     </div>
 
-    <!-- 1. WARDROBE TAB -->
+    <!-- 1. WARDROBE -->
     <div class="pc-pane active" id="pane-wardrobe">
       <div class="pc-row-2">
         <div class="pc-field">
@@ -847,7 +1067,7 @@
       </label>
     </div>
 
-    <!-- 2. KITCHEN TAB -->
+    <!-- 2. KITCHEN -->
     <div class="pc-pane" id="pane-kitchen">
       <div class="pc-field">
         <label for="kLayout">Kitchen Layout</label>
@@ -887,7 +1107,7 @@
       </label>
     </div>
 
-    <!-- 3. FULL HOME INTERIOR TAB -->
+    <!-- 3. FULL HOME INTERIOR -->
     <div class="pc-pane" id="pane-fullhome">
       <div class="pc-field">
         <label for="fType">Property Type</label>
@@ -913,6 +1133,118 @@
       <label class="pc-check">
         <span><input type="checkbox" id="fPaint" checked onchange="calcFullHome()" /> Full Painting &amp; Texture</span>
         <span style="color:#b0b0b8;">+₹45/sq.ft</span>
+      </label>
+    </div>
+
+    <!-- 4. WALL PANELLING -->
+    <div class="pc-pane" id="pane-panelling">
+      <div class="pc-row-2">
+        <div class="pc-field">
+          <label for="pWidth">Wall Width (ft)</label>
+          <input type="number" id="pWidth" value="10" min="2" max="50" step="0.5" oninput="calcPanelling()" />
+        </div>
+        <div class="pc-field">
+          <label for="pHeight">Wall Height (ft)</label>
+          <input type="number" id="pHeight" value="9" min="3" max="15" step="0.5" oninput="calcPanelling()" />
+        </div>
+      </div>
+      <div class="pc-field">
+        <label for="pStyle">Panelling Type &amp; Finish</label>
+        <select id="pStyle" onchange="calcPanelling()">
+          <option value="280">WPC / Charcoal Fluted Louvers (₹280/sq.ft)</option>
+          <option value="420" selected>Plywood + Laminate / Moulding (₹420/sq.ft)</option>
+          <option value="650">Natural Veneer + Polish (₹650/sq.ft)</option>
+          <option value="850">UV Marble Sheet + Gold T-Patti (₹850/sq.ft)</option>
+          <option value="950">PU Finish / Acoustic Wood Slats (₹950/sq.ft)</option>
+        </select>
+      </div>
+      <label class="pc-check">
+        <span><input type="checkbox" id="pLed" onchange="calcPanelling()" /> Concealed LED Strip &amp; Profile</span>
+        <span style="color:#b0b0b8;">+₹4,500</span>
+      </label>
+      <label class="pc-check">
+        <span><input type="checkbox" id="pConsole" onchange="calcPanelling()" /> Floating TV Console Base</span>
+        <span style="color:#b0b0b8;">+₹12,000</span>
+      </label>
+    </div>
+
+    <!-- 5. FALSE CEILING -->
+    <div class="pc-pane" id="pane-ceiling">
+      <div class="pc-field">
+        <label for="cArea">Total Ceiling Area (sq.ft)</label>
+        <input type="number" id="cArea" value="350" min="50" max="5000" step="10" oninput="calcCeiling()" />
+      </div>
+      <div class="pc-field">
+        <label for="cType">Ceiling Design &amp; Material</label>
+        <select id="cType" onchange="calcCeiling()">
+          <option value="95">Plain Gypsum Board Ceiling (₹95/sq.ft)</option>
+          <option value="125" selected>Peripheral Cove + Recessed Ceiling (₹125/sq.ft)</option>
+          <option value="155">Multi-Layer Designer POP / Gypsum (₹155/sq.ft)</option>
+          <option value="220">Wooden / WPC Baffle Accent Ceiling (₹220/sq.ft)</option>
+        </select>
+      </div>
+      <label class="pc-check">
+        <span><input type="checkbox" id="cLights" checked onchange="calcCeiling()" /> LED Spotlights &amp; Cove Strip</span>
+        <span style="color:#b0b0b8;">+₹35/sq.ft</span>
+      </label>
+      <label class="pc-check">
+        <span><input type="checkbox" id="cPaint" checked onchange="calcCeiling()" /> Putty &amp; Ceiling Paint Finish</span>
+        <span style="color:#b0b0b8;">+₹22/sq.ft</span>
+      </label>
+    </div>
+
+    <!-- 6. FLOORING -->
+    <div class="pc-pane" id="pane-flooring">
+      <div class="pc-field">
+        <label for="flArea">Floor Area (sq.ft)</label>
+        <input type="number" id="flArea" value="600" min="50" max="5000" step="10" oninput="calcFlooring()" />
+      </div>
+      <div class="pc-field">
+        <label for="flType">Flooring Material (Supply + Laying)</label>
+        <select id="flType" onchange="calcFlooring()">
+          <option value="130">Wooden Laminate Flooring (₹130/sq.ft)</option>
+          <option value="165" selected>Vitrified Tiles 4×2 / 2×2 (₹165/sq.ft)</option>
+          <option value="195">SPC Waterproof Vinyl Flooring (₹195/sq.ft)</option>
+          <option value="320">Large Slab Tiles / Granite (₹320/sq.ft)</option>
+          <option value="480">Italian Marble + Diamond Polish (₹480/sq.ft)</option>
+        </select>
+      </div>
+      <label class="pc-check">
+        <span><input type="checkbox" id="flDismantle" onchange="calcFlooring()" /> Old Tile Dismantling &amp; Disposal</span>
+        <span style="color:#b0b0b8;">+₹35/sq.ft</span>
+      </label>
+      <label class="pc-check">
+        <span><input type="checkbox" id="flSkirt" checked onchange="calcFlooring()" /> Matching Skirting &amp; Grouting</span>
+        <span style="color:#b0b0b8;">+₹18/sq.ft</span>
+      </label>
+    </div>
+
+    <!-- 7. PAINTING & TV UNIT -->
+    <div class="pc-pane" id="pane-paint_tv">
+      <div class="pc-field">
+        <label for="ptArea">Paintable Wall &amp; Ceiling Area (sq.ft)</label>
+        <input type="number" id="ptArea" value="1500" min="100" max="15000" step="50" oninput="calcPaintTv()" />
+      </div>
+      <div class="pc-field">
+        <label for="ptGrade">Painting Grade</label>
+        <select id="ptGrade" onchange="calcPaintTv()">
+          <option value="18">Tractor / Economy Emulsion Repaint (₹18/sq.ft)</option>
+          <option value="28" selected>Premium Matt / Silk Emulsion (₹28/sq.ft)</option>
+          <option value="42">Fresh 2-Coat Putty + Royal Luxury Paint (₹42/sq.ft)</option>
+        </select>
+      </div>
+      <div class="pc-field">
+        <label for="tvSize">Add Modular TV Unit (Optional)</label>
+        <select id="tvSize" onchange="calcPaintTv()">
+          <option value="0" selected>No TV Unit</option>
+          <option value="18000">Compact 5 ft TV Unit (+₹18,000)</option>
+          <option value="28000">Designer 7 ft TV Unit + Panelling (+₹28,000)</option>
+          <option value="42000">Full Wall 9 ft Luxury TV Unit (+₹42,000)</option>
+        </select>
+      </div>
+      <label class="pc-check">
+        <span><input type="checkbox" id="ptTexture" onchange="calcPaintTv()" /> 1 Designer Accent Texture Wall</span>
+        <span style="color:#b0b0b8;">+₹6,500</span>
       </label>
     </div>
 
@@ -959,7 +1291,11 @@
   function runActiveCalc() {
     if (activePcTab === 'wardrobe') calcWardrobe();
     else if (activePcTab === 'kitchen') calcKitchen();
-    else calcFullHome();
+    else if (activePcTab === 'fullhome') calcFullHome();
+    else if (activePcTab === 'panelling') calcPanelling();
+    else if (activePcTab === 'ceiling') calcCeiling();
+    else if (activePcTab === 'flooring') calcFlooring();
+    else if (activePcTab === 'paint_tv') calcPaintTv();
   }
 
   function setPcOutput(meta, total, waMsg) {
@@ -969,6 +1305,7 @@
       'https://wa.me/917011919237?text=' + encodeURIComponent(waMsg);
   }
 
+  // 1. Wardrobe
   function calcWardrobe() {
     const w = parseFloat(document.getElementById('wWidth').value) || 0;
     const h = parseFloat(document.getElementById('wHeight').value) || 0;
@@ -992,13 +1329,13 @@
     setPcOutput(`Area: ${area.toFixed(1)} sq.ft · Rate: ${pcINR(rate)}/sq.ft`, total, msg);
   }
 
+  // 2. Kitchen
   function calcKitchen() {
     const mult = parseFloat(document.getElementById('kLayout').value) || 1;
     const len = parseFloat(document.getElementById('kLen').value) || 0;
     const mat = parseFloat(document.getElementById('kMat').value) || 0;
     const fin = parseFloat(document.getElementById('kFin').value) || 0;
 
-    // Approximate lower + wall cabinets = 5 sq.ft per running ft
     const area = len * 5;
     const rate = mat + fin;
     let total = area * rate * mult;
@@ -1012,6 +1349,7 @@
     setPcOutput(`${len} rft · ~${area} sq.ft cabinet area`, total, msg);
   }
 
+  // 3. Full Home
   function calcFullHome() {
     const sqft = parseFloat(document.getElementById('fType').value) || 0;
     const pkgRate = parseFloat(document.getElementById('fPkg').value) || 0;
@@ -1024,6 +1362,66 @@
     const propName = document.getElementById('fType').options[document.getElementById('fType').selectedIndex].text;
     const msg = `Hi Sarla Interior, I checked the Full Interior Calculator:\n• Property: ${propName}\n• Rate: ${pcINR(rate)}/sq.ft\n• Includes: ${extras.length ? extras.join(', ') : 'Base Woodwork'}\n• Estimate: ${pcINR(total)} (before GST)`;
     setPcOutput(`${sqft} sq.ft · Rate: ${pcINR(rate)}/sq.ft`, total, msg);
+  }
+
+  // 4. Wall Panelling
+  function calcPanelling() {
+    const w = parseFloat(document.getElementById('pWidth').value) || 0;
+    const h = parseFloat(document.getElementById('pHeight').value) || 0;
+    const rate = parseFloat(document.getElementById('pStyle').value) || 0;
+    const area = w * h;
+
+    let extra = 0;
+    const addons = [];
+    if (document.getElementById('pLed').checked) { extra += 4500; addons.push('LED Profile'); }
+    if (document.getElementById('pConsole').checked) { extra += 12000; addons.push('Floating TV Console'); }
+
+    const total = (area * rate) + extra;
+    const styleName = document.getElementById('pStyle').options[document.getElementById('pStyle').selectedIndex].text.split(' (')[0];
+    const msg = `Hi Sarla Interior, I checked the Wall Panelling Calculator:\n• Wall Size: ${w}×${h} ft (${area.toFixed(1)} sq.ft)\n• Style: ${styleName}\n• Add-ons: ${addons.length ? addons.join(', ') : 'None'}\n• Estimate: ${pcINR(total)} (before GST)`;
+    setPcOutput(`Wall Area: ${area.toFixed(1)} sq.ft · Rate: ${pcINR(rate)}/sq.ft`, total, msg);
+  }
+
+  // 5. False Ceiling
+  function calcCeiling() {
+    const area = parseFloat(document.getElementById('cArea').value) || 0;
+    let rate = parseFloat(document.getElementById('cType').value) || 0;
+    const extras = [];
+    if (document.getElementById('cLights').checked) { rate += 35; extras.push('LED & Cove Lights'); }
+    if (document.getElementById('cPaint').checked) { rate += 22; extras.push('Putty & Paint'); }
+
+    const total = area * rate;
+    const cName = document.getElementById('cType').options[document.getElementById('cType').selectedIndex].text.split(' (')[0];
+    const msg = `Hi Sarla Interior, I checked the False Ceiling Calculator:\n• Area: ${area} sq.ft\n• Type: ${cName}\n• Includes: ${extras.length ? extras.join(', ') : 'Board & Framing only'}\n• Estimate: ${pcINR(total)} (before GST)`;
+    setPcOutput(`Ceiling Area: ${area} sq.ft · Rate: ${pcINR(rate)}/sq.ft`, total, msg);
+  }
+
+  // 6. Flooring
+  function calcFlooring() {
+    const area = parseFloat(document.getElementById('flArea').value) || 0;
+    let rate = parseFloat(document.getElementById('flType').value) || 0;
+    const extras = [];
+    if (document.getElementById('flDismantle').checked) { rate += 35; extras.push('Old Tile Dismantling'); }
+    if (document.getElementById('flSkirt').checked) { rate += 18; extras.push('Skirting & Grouting'); }
+
+    const total = area * rate;
+    const flName = document.getElementById('flType').options[document.getElementById('flType').selectedIndex].text.split(' (')[0];
+    const msg = `Hi Sarla Interior, I checked the Flooring Calculator:\n• Floor Area: ${area} sq.ft\n• Material: ${flName}\n• Includes: ${extras.length ? extras.join(', ') : 'Standard Laying'}\n• Estimate: ${pcINR(total)} (before GST)`;
+    setPcOutput(`Floor Area: ${area} sq.ft · Rate: ${pcINR(rate)}/sq.ft`, total, msg);
+  }
+
+  // 7. Painting & TV Unit
+  function calcPaintTv() {
+    const area = parseFloat(document.getElementById('ptArea').value) || 0;
+    const rate = parseFloat(document.getElementById('ptGrade').value) || 0;
+    const tvCost = parseFloat(document.getElementById('tvSize').value) || 0;
+    const texCost = document.getElementById('ptTexture').checked ? 6500 : 0;
+
+    const total = (area * rate) + tvCost + texCost;
+    const pName = document.getElementById('ptGrade').options[document.getElementById('ptGrade').selectedIndex].text.split(' (')[0];
+    const tvName = document.getElementById('tvSize').options[document.getElementById('tvSize').selectedIndex].text.split(' (')[0];
+    const msg = `Hi Sarla Interior, I checked the Painting & TV Unit Calculator:\n• Paint Area: ${area} sq.ft (${pName})\n• TV Unit: ${tvName}\n• Accent Texture Wall: ${texCost ? 'Yes' : 'No'}\n• Estimate: ${pcINR(total)} (before GST)`;
+    setPcOutput(`Paint Area: ${area} sq.ft · Rate: ${pcINR(rate)}/sq.ft`, total, msg);
   }
 </script>
 </body>
