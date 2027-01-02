@@ -405,7 +405,7 @@
     });
   })();
 </script>
-  <!-- All-in-One Floating Price Calculator Widget (7 Departments + Per-Tab Check Price Here + Google Sheet Log) -->
+  <!-- All-in-One Floating Price Calculator Widget (7 Departments + Per-Tab Check Price Here + Optional Email + Google Sheet Log) -->
 <style>
   .fab-price-calc {
     position: fixed;
@@ -573,14 +573,38 @@
     margin-right: 6px;
   }
 
-  .pc-reveal-check {
-    margin-top: 10px;
-    border-color: rgba(206, 165, 82, 0.45);
-    background: #14120c;
+  .pc-email-wrap {
+    margin-top: 8px;
+    margin-bottom: 8px;
   }
-  .pc-reveal-check > span:first-child {
-    font-weight: 700;
+  .pc-email-input-box {
+    display: none;
+    margin-top: 6px;
+  }
+  .pc-email-input-box.visible {
+    display: block;
+  }
+
+  .pc-check-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(206, 165, 82, 0.55);
+    background: #14120c;
     color: #EFD47F;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pc-check-btn.active {
+    background: rgba(206, 165, 82, 0.18);
+    border-color: #CEA552;
   }
 
   .pc-result {
@@ -888,16 +912,28 @@
       </label>
     </div>
 
-    <!-- Per-Department Checkbox to Reveal Price + Log to Google Sheet -->
-    <label class="pc-check pc-reveal-check">
-      <span>
-        <input type="checkbox" id="pcCheckPriceHere" onchange="onCheckPriceHere()" />
-        Check price here
-      </span>
-      <span style="color:#b0b0b8;font-size:11.5px;">Click to reveal</span>
-    </label>
+    <!-- Optional Email Checkbox (Not Compulsory) -->
+    <div class="pc-email-wrap">
+      <label class="pc-check" style="margin-bottom:0;">
+        <span>
+          <input type="checkbox" id="pcWantEmail" onchange="onToggleEmailBox()" />
+          Email estimate (optional)
+        </span>
+        <span style="color:#b0b0b8;font-size:11.5px;">Optional</span>
+      </label>
+      <div class="pc-email-input-box" id="pcEmailBox">
+        <div class="pc-field" style="margin-top:6px;margin-bottom:0;">
+          <input type="email" id="pcEmail" placeholder="Enter your email (optional)" autocomplete="email" oninput="runActiveCalc()" />
+        </div>
+      </div>
+    </div>
 
-    <!-- Hidden Until Current Department's Checkbox Is Checked -->
+    <!-- Button to Reveal Price + Log to Google Sheet -->
+    <button type="button" class="pc-check-btn" id="pcCheckPriceBtn" onclick="onCheckPriceClick()">
+      Check price here
+    </button>
+
+    <!-- Hidden Until Current Department's Button Is Clicked -->
     <div class="pc-result" id="pcPriceBox">
       <div class="pc-res-meta" id="pcMeta">Area: 42.0 sq.ft · Rate: ₹1,400/sq.ft</div>
       <div class="pc-res-price" id="pcPrice">₹58,800</div>
@@ -918,17 +954,27 @@
   let pcLatest = { meta: '', total: 0, waMsg: '' };
 
   const pcTabState = {
-    wardrobe:  { checked: false, logged: false },
-    kitchen:   { checked: false, logged: false },
-    fullhome:  { checked: false, logged: false },
-    panelling: { checked: false, logged: false },
-    ceiling:   { checked: false, logged: false },
-    flooring:  { checked: false, logged: false },
-    paint_tv:  { checked: false, logged: false }
+    wardrobe:  { revealed: false, logged: false, sig: '' },
+    kitchen:   { revealed: false, logged: false, sig: '' },
+    fullhome:  { revealed: false, logged: false, sig: '' },
+    panelling: { revealed: false, logged: false, sig: '' },
+    ceiling:   { revealed: false, logged: false, sig: '' },
+    flooring:  { revealed: false, logged: false, sig: '' },
+    paint_tv:  { revealed: false, logged: false, sig: '' }
   };
 
   function pcINR(n) {
     return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function getDeptSignature(dept) {
+    const pane = document.getElementById('pane-' + dept);
+    if (!pane) return '';
+    const parts = [];
+    pane.querySelectorAll('input, select').forEach(el => {
+      parts.push(el.type === 'checkbox' ? `${el.id}:${el.checked}` : `${el.id}:${el.value}`);
+    });
+    return parts.join('|');
   }
 
   function openPriceCalc() {
@@ -959,30 +1005,77 @@
     runActiveCalc();
   }
 
-  function syncTabUI() {
-    const state = pcTabState[activePcTab] || { checked: false, logged: false };
-    const chk = document.getElementById('pcCheckPriceHere');
-    const box = document.getElementById('pcPriceBox');
-    if (chk) chk.checked = state.checked;
-    if (box) box.classList.toggle('visible', state.checked);
+  function onToggleEmailBox() {
+    const chk = document.getElementById('pcWantEmail');
+    const box = document.getElementById('pcEmailBox');
+    const emailInput = document.getElementById('pcEmail');
+    const show = !!(chk && chk.checked);
+    if (box) box.classList.toggle('visible', show);
+    if (!show && emailInput) emailInput.value = '';
+    runActiveCalc();
   }
 
-  function onCheckPriceHere() {
-    const chk = document.getElementById('pcCheckPriceHere');
-    const isChecked = !!(chk && chk.checked);
+  function getOptionalEmail() {
+    const chk = document.getElementById('pcWantEmail');
+    const emailInput = document.getElementById('pcEmail');
+    if (!chk || !chk.checked || !emailInput) return '';
+    return emailInput.value.trim();
+  }
+
+  function getAutoContext() {
+    const params = new URLSearchParams(location.search);
+    return {
+      page: location.href,
+      referrer: document.referrer || 'direct',
+      utmSource: params.get('utm_source') || '',
+      utmMedium: params.get('utm_medium') || '',
+      utmCampaign: params.get('utm_campaign') || '',
+      language: navigator.language || '',
+      screen: `${screen.width}x${screen.height}`
+    };
+  }
+
+  function syncTabUI() {
+    const state = pcTabState[activePcTab] || { revealed: false, logged: false, sig: '' };
+    const btn = document.getElementById('pcCheckPriceBtn');
+    const box = document.getElementById('pcPriceBox');
+
+    if (btn) {
+      btn.classList.toggle('active', state.revealed);
+      btn.textContent = state.revealed ? 'Price shown · Change inputs to re-check' : 'Check price here';
+    }
+    if (box) {
+      box.classList.toggle('visible', state.revealed);
+    }
+  }
+
+  function onCheckPriceClick() {
     const state = pcTabState[activePcTab];
     if (!state) return;
 
-    state.checked = isChecked;
+    runActiveCalc();
+    state.sig = getDeptSignature(activePcTab);
+    state.revealed = true;
     syncTabUI();
 
-    if (isChecked) {
-      runActiveCalc();
-      if (!state.logged) {
-        logToGoogleSheet('checked_price_here', activePcTab);
-        state.logged = true;
-      }
+    if (!state.logged) {
+      logToGoogleSheet('checked_price_here', activePcTab);
+      state.logged = true;
     }
+  }
+
+  function handleDeptInputChange() {
+    const state = pcTabState[activePcTab];
+    if (!state) return;
+
+    const newSig = getDeptSignature(activePcTab);
+    runActiveCalc();
+
+    if (state.revealed && state.sig && newSig !== state.sig) {
+      state.revealed = false;
+      state.logged = false;
+    }
+    syncTabUI();
   }
 
   function logToGoogleSheet(eventType, dept) {
@@ -991,9 +1084,11 @@
     const payload = {
       event: eventType,
       department: dept || activePcTab,
+      email: getOptionalEmail(),
       details: pcLatest.meta || '',
       estimate: pcLatest.total || 0,
-      page: location.href
+      page: location.href,
+      context: getAutoContext()
     };
 
     fetch(PC_SHEET_URL, {
@@ -1015,11 +1110,14 @@
   }
 
   function setPcOutput(meta, total, waMsg) {
-    pcLatest = { meta, total, waMsg };
+    const email = getOptionalEmail();
+    const finalMsg = email ? `${waMsg}\n• Email: ${email}` : waMsg;
+
+    pcLatest = { meta, total, waMsg: finalMsg };
     document.getElementById('pcMeta').textContent = meta;
     document.getElementById('pcPrice').textContent = pcINR(total);
     document.getElementById('pcWaBtn').href =
-      'https://wa.me/917011919237?text=' + encodeURIComponent(waMsg);
+      'https://wa.me/917011919237?text=' + encodeURIComponent(finalMsg);
   }
 
   // 1. Wardrobe
@@ -1142,6 +1240,14 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    PC_DEPARTMENTS.forEach(dept => {
+      const pane = document.getElementById('pane-' + dept);
+      if (!pane) return;
+      pcTabState[dept].sig = getDeptSignature(dept);
+      pane.addEventListener('input', handleDeptInputChange);
+      pane.addEventListener('change', handleDeptInputChange);
+    });
+
     syncTabUI();
     document.getElementById('pcWaBtn')?.addEventListener('click', () => {
       logToGoogleSheet('whatsapp_clicked', activePcTab);
