@@ -568,129 +568,462 @@
   }
 </style>
 
-<!-- Floating Trigger Button -->
-<button class="fab-calc" type="button" onclick="openWardrobeCalc()">
-  <span>📐</span> Wardrobe Price
+<!-- Multi-Department Floating Price Calculator Widget -->
+<style>
+  /* Floating Button */
+  .fab-price-calc {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 999;
+    background: linear-gradient(135deg, #CEA552, #EFD47F);
+    color: #000000;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(206, 165, 82, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .fab-price-calc:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(206, 165, 82, 0.5);
+  }
+
+  /* Backdrop */
+  .pc-modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .pc-modal-bg.open {
+    display: flex;
+  }
+
+  /* Modal Box */
+  .pc-modal {
+    background: #0b0b0d;
+    border: 1px solid rgba(206, 165, 82, 0.42);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    color: #f5f5f5;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 14px 42px rgba(0, 0, 0, 0.9);
+  }
+  .pc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(206, 165, 82, 0.2);
+  }
+  .pc-header h3 {
+    margin: 0;
+    color: #EFD47F;
+    font-size: 18px;
+  }
+  .pc-close {
+    background: transparent;
+    border: 1px solid rgba(206, 165, 82, 0.35);
+    color: #EFD47F;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /* Department Tabs */
+  .pc-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+    background: #050506;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(206, 165, 82, 0.22);
+  }
+  .pc-tab {
+    background: transparent;
+    border: none;
+    color: #b0b0b8;
+    padding: 8px 6px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pc-tab.active {
+    background: linear-gradient(135deg, #CEA552, #EFD47F);
+    color: #000000;
+  }
+
+  .pc-pane {
+    display: none;
+  }
+  .pc-pane.active {
+    display: block;
+  }
+
+  .pc-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .pc-field {
+    margin-bottom: 11px;
+  }
+  .pc-field label {
+    display: block;
+    font-size: 12px;
+    color: #EFD47F;
+    margin-bottom: 4px;
+  }
+  .pc-field input,
+  .pc-field select {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(206, 165, 82, 0.28);
+    background: #141418;
+    color: #f5f5f5;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .pc-field input:focus,
+  .pc-field select:focus {
+    border-color: #CEA552;
+  }
+
+  .pc-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    padding: 7px 10px;
+    background: #111115;
+    border: 1px solid rgba(206, 165, 82, 0.18);
+    border-radius: 7px;
+    margin-bottom: 7px;
+    cursor: pointer;
+  }
+  .pc-check input {
+    accent-color: #CEA552;
+    margin-right: 6px;
+  }
+
+  .pc-result {
+    background: #050506;
+    border: 1px solid rgba(206, 165, 82, 0.32);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    margin: 14px 0 12px;
+  }
+  .pc-res-meta {
+    font-size: 12px;
+    color: #b0b0b8;
+  }
+  .pc-res-price {
+    font-size: 27px;
+    font-weight: 700;
+    color: #CEA552;
+    margin: 2px 0;
+  }
+  .pc-wa-btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #CEA552, #EFD47F);
+    color: #000000;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 480px) {
+    .fab-price-calc {
+      bottom: 16px;
+      left: 16px;
+      padding: 10px 15px;
+      font-size: 12.5px;
+    }
+    .pc-tab {
+      font-size: 11.5px;
+      padding: 8px 4px;
+    }
+  }
+</style>
+
+<!-- Floating Button -->
+<button class="fab-price-calc" type="button" onclick="openPriceCalc()">
+  <span>🧮</span> Price Calculator
 </button>
 
 <!-- Popup Modal -->
-<div class="calc-modal-bg" id="wCalcModal" onclick="if(event.target === this) closeWardrobeCalc()">
-  <div class="calc-modal">
-    <div class="calc-modal-header">
-      <h3>Wardrobe Price Calculator</h3>
-      <button class="calc-close" type="button" onclick="closeWardrobeCalc()">&times;</button>
+<div class="pc-modal-bg" id="pcModal" onclick="if(event.target === this) closePriceCalc()">
+  <div class="pc-modal">
+    <div class="pc-header">
+      <h3>Price Calculator</h3>
+      <button class="pc-close" type="button" onclick="closePriceCalc()">&times;</button>
     </div>
 
-    <div class="calc-row-2">
-      <div class="calc-field">
-        <label for="wcWidth">Width (ft)</label>
-        <input type="number" id="wcWidth" value="6" min="2" max="30" step="0.5" oninput="runFloatingCalc()" />
+    <!-- Department Tabs -->
+    <div class="pc-tabs">
+      <button type="button" class="pc-tab active" data-tab="wardrobe" onclick="switchPcTab('wardrobe', this)">Wardrobe</button>
+      <button type="button" class="pc-tab" data-tab="kitchen" onclick="switchPcTab('kitchen', this)">Kitchen</button>
+      <button type="button" class="pc-tab" data-tab="fullhome" onclick="switchPcTab('fullhome', this)">Full Interior</button>
+    </div>
+
+    <!-- 1. WARDROBE TAB -->
+    <div class="pc-pane active" id="pane-wardrobe">
+      <div class="pc-row-2">
+        <div class="pc-field">
+          <label for="wWidth">Width (ft)</label>
+          <input type="number" id="wWidth" value="6" min="2" max="30" step="0.5" oninput="calcWardrobe()" />
+        </div>
+        <div class="pc-field">
+          <label for="wHeight">Height (ft)</label>
+          <input type="number" id="wHeight" value="7" min="3" max="12" step="0.5" oninput="calcWardrobe()" />
+        </div>
       </div>
-      <div class="calc-field">
-        <label for="wcHeight">Height (ft)</label>
-        <input type="number" id="wcHeight" value="7" min="3" max="12" step="0.5" oninput="runFloatingCalc()" />
+      <div class="pc-field">
+        <label for="wType">Shutter Type</label>
+        <select id="wType" onchange="calcWardrobe()">
+          <option value="0">Hinged / Openable</option>
+          <option value="250">Sliding (+₹250/sq.ft)</option>
+        </select>
       </div>
+      <div class="pc-field">
+        <label for="wMat">Core Material</label>
+        <select id="wMat" onchange="calcWardrobe()">
+          <option value="1100">Commercial / MDF (₹1,100/sq.ft)</option>
+          <option value="1400" selected>BWR Plywood (₹1,400/sq.ft)</option>
+          <option value="1700">HDHMR / Marine BWP (₹1,700/sq.ft)</option>
+        </select>
+      </div>
+      <div class="pc-field">
+        <label for="wFin">Finish</label>
+        <select id="wFin" onchange="calcWardrobe()">
+          <option value="0" selected>Laminate (Included)</option>
+          <option value="350">Membrane / Veneer (+₹350/sq.ft)</option>
+          <option value="550">Acrylic (+₹550/sq.ft)</option>
+          <option value="750">PU / Profile Glass (+₹750/sq.ft)</option>
+        </select>
+      </div>
+      <label class="pc-check">
+        <span><input type="checkbox" id="wLoft" onchange="calcWardrobe()" /> Loft Storage (2 ft)</span>
+        <span id="wLoftLbl" style="color:#b0b0b8;">+₹12,600</span>
+      </label>
+      <label class="pc-check">
+        <span><input type="checkbox" id="wDrawers" onchange="calcWardrobe()" /> 2 Soft-Close Drawers</span>
+        <span style="color:#b0b0b8;">+₹7,000</span>
+      </label>
+      <label class="pc-check">
+        <span><input type="checkbox" id="wLights" onchange="calcWardrobe()" /> LED Sensor Lights</span>
+        <span style="color:#b0b0b8;">+₹6,500</span>
+      </label>
     </div>
 
-    <div class="calc-field">
-      <label for="wcType">Shutter Type</label>
-      <select id="wcType" onchange="runFloatingCalc()">
-        <option value="0">Hinged / Openable</option>
-        <option value="250">Sliding (+₹250/sq.ft)</option>
-      </select>
+    <!-- 2. KITCHEN TAB -->
+    <div class="pc-pane" id="pane-kitchen">
+      <div class="pc-field">
+        <label for="kLayout">Kitchen Layout</label>
+        <select id="kLayout" onchange="calcKitchen()">
+          <option value="1">Straight Kitchen</option>
+          <option value="1.1" selected>L-Shaped Kitchen</option>
+          <option value="1.2">Parallel / U-Shaped Kitchen</option>
+        </select>
+      </div>
+      <div class="pc-field">
+        <label for="kLen">Total Running Length (ft)</label>
+        <input type="number" id="kLen" value="12" min="6" max="40" step="1" oninput="calcKitchen()" />
+      </div>
+      <div class="pc-field">
+        <label for="kMat">Cabinet Core Material</label>
+        <select id="kMat" onchange="calcKitchen()">
+          <option value="1600">BWR Plywood (₹1,600/sq.ft)</option>
+          <option value="1950" selected>HDHMR Board (₹1,950/sq.ft)</option>
+          <option value="2300">Marine BWP / Stainless (₹2,300/sq.ft)</option>
+        </select>
+      </div>
+      <div class="pc-field">
+        <label for="kFin">Shutter Finish</label>
+        <select id="kFin" onchange="calcKitchen()">
+          <option value="0" selected>Matte / Gloss Laminate</option>
+          <option value="450">Acrylic (+₹450/sq.ft)</option>
+          <option value="700">PU Paint / Lacquered Glass (+₹700/sq.ft)</option>
+        </select>
+      </div>
+      <label class="pc-check">
+        <span><input type="checkbox" id="kTall" onchange="calcKitchen()" /> Pantry / Tall Unit</span>
+        <span style="color:#b0b0b8;">+₹28,000</span>
+      </label>
+      <label class="pc-check">
+        <span><input type="checkbox" id="kChimney" onchange="calcKitchen()" /> Chimney &amp; Hob Provision</span>
+        <span style="color:#b0b0b8;">+₹22,000</span>
+      </label>
     </div>
 
-    <div class="calc-field">
-      <label for="wcMat">Core Material</label>
-      <select id="wcMat" onchange="runFloatingCalc()">
-        <option value="1100">Commercial / MDF (₹1,100/sq.ft)</option>
-        <option value="1400" selected>BWR Plywood (₹1,400/sq.ft)</option>
-        <option value="1700">HDHMR / Marine BWP (₹1,700/sq.ft)</option>
-      </select>
+    <!-- 3. FULL HOME INTERIOR TAB -->
+    <div class="pc-pane" id="pane-fullhome">
+      <div class="pc-field">
+        <label for="fType">Property Type</label>
+        <select id="fType" onchange="calcFullHome()">
+          <option value="800">1 BHK (approx. 800 sq.ft)</option>
+          <option value="1250">2 BHK (approx. 1,250 sq.ft)</option>
+          <option value="1800" selected>3 BHK (approx. 1,800 sq.ft)</option>
+          <option value="2600">4 BHK / Builder Floor (2,600 sq.ft)</option>
+        </select>
+      </div>
+      <div class="pc-field">
+        <label for="fPkg">Interior Package</label>
+        <select id="fPkg" onchange="calcFullHome()">
+          <option value="1100">Essential (₹1,100/sq.ft — Laminate, basic ceiling)</option>
+          <option value="1500" selected>Premium (₹1,500/sq.ft — Acrylic/Veneer, lighting)</option>
+          <option value="2100">Luxury (₹2,100/sq.ft — PU, panelling, bespoke)</option>
+        </select>
+      </div>
+      <label class="pc-check">
+        <span><input type="checkbox" id="fCeiling" checked onchange="calcFullHome()" /> False Ceiling &amp; Lighting</span>
+        <span style="color:#b0b0b8;">+₹110/sq.ft</span>
+      </label>
+      <label class="pc-check">
+        <span><input type="checkbox" id="fPaint" checked onchange="calcFullHome()" /> Full Painting &amp; Texture</span>
+        <span style="color:#b0b0b8;">+₹45/sq.ft</span>
+      </label>
     </div>
 
-    <div class="calc-field">
-      <label for="wcFin">Shutter Finish</label>
-      <select id="wcFin" onchange="runFloatingCalc()">
-        <option value="0" selected>Laminate (Included)</option>
-        <option value="350">Membrane / Veneer (+₹350/sq.ft)</option>
-        <option value="550">Acrylic (+₹550/sq.ft)</option>
-        <option value="750">PU / Profile Glass (+₹750/sq.ft)</option>
-      </select>
+    <!-- Shared Result Box -->
+    <div class="pc-result">
+      <div class="pc-res-meta" id="pcMeta">Area: 42.0 sq.ft · Rate: ₹1,400/sq.ft</div>
+      <div class="pc-res-price" id="pcPrice">₹58,800</div>
+      <div class="pc-res-meta">Indicative before GST · Final quote after free site visit</div>
     </div>
 
-    <label class="calc-check">
-      <span><input type="checkbox" id="wcLoft" onchange="runFloatingCalc()" /> Loft Storage (2 ft)</span>
-      <span id="wcLoftTxt" style="color:#b0b0b8;">+₹12,600</span>
-    </label>
-    <label class="calc-check">
-      <span><input type="checkbox" id="wcDrawers" onchange="runFloatingCalc()" /> 2 Soft-Close Drawers</span>
-      <span style="color:#b0b0b8;">+₹7,000</span>
-    </label>
-    <label class="calc-check">
-      <span><input type="checkbox" id="wcLights" onchange="runFloatingCalc()" /> LED Sensor Lights</span>
-      <span style="color:#b0b0b8;">+₹6,500</span>
-    </label>
-
-    <div class="calc-result">
-      <div class="calc-result-small" id="wcAreaTxt">Area: 42.0 sq.ft · Rate: ₹1,400/sq.ft</div>
-      <div class="calc-result-price" id="wcTotalTxt">₹58,800</div>
-      <div class="calc-result-small">Approx. before GST · Final quote after site visit</div>
-    </div>
-
-    <a id="wcWaLink" href="#" target="_blank" rel="noopener noreferrer" class="calc-wa-btn">
+    <a id="pcWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="pc-wa-btn">
       Get Exact Quote on WhatsApp
     </a>
   </div>
 </div>
 
 <script>
-  function openWardrobeCalc() {
-    document.getElementById('wCalcModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-    runFloatingCalc();
-  }
-  function closeWardrobeCalc() {
-    document.getElementById('wCalcModal').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  function wcINR(n) {
+  let activePcTab = 'wardrobe';
+
+  function pcINR(n) {
     return '₹' + Math.round(n).toLocaleString('en-IN');
   }
-  function runFloatingCalc() {
-    const w = parseFloat(document.getElementById('wcWidth').value) || 0;
-    const h = parseFloat(document.getElementById('wcHeight').value) || 0;
-    const typeAdd = parseFloat(document.getElementById('wcType').value) || 0;
-    const mat = parseFloat(document.getElementById('wcMat').value) || 0;
-    const finAdd = parseFloat(document.getElementById('wcFin').value) || 0;
+
+  function openPriceCalc() {
+    document.getElementById('pcModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    runActiveCalc();
+  }
+
+  function closePriceCalc() {
+    document.getElementById('pcModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function switchPcTab(tab, btn) {
+    activePcTab = tab;
+    document.querySelectorAll('.pc-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pc-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-' + tab).classList.add('active');
+    runActiveCalc();
+  }
+
+  function runActiveCalc() {
+    if (activePcTab === 'wardrobe') calcWardrobe();
+    else if (activePcTab === 'kitchen') calcKitchen();
+    else calcFullHome();
+  }
+
+  function setPcOutput(meta, total, waMsg) {
+    document.getElementById('pcMeta').textContent = meta;
+    document.getElementById('pcPrice').textContent = pcINR(total);
+    document.getElementById('pcWaBtn').href =
+      'https://wa.me/917011919237?text=' + encodeURIComponent(waMsg);
+  }
+
+  function calcWardrobe() {
+    const w = parseFloat(document.getElementById('wWidth').value) || 0;
+    const h = parseFloat(document.getElementById('wHeight').value) || 0;
+    const typeAdd = parseFloat(document.getElementById('wType').value) || 0;
+    const mat = parseFloat(document.getElementById('wMat').value) || 0;
+    const finAdd = parseFloat(document.getElementById('wFin').value) || 0;
 
     const area = w * h;
     const rate = mat + typeAdd + finAdd;
-    const base = area * rate;
-
     const loftAmt = Math.round((w * 2) * (mat * 0.75));
-    document.getElementById('wcLoftTxt').textContent = '+' + wcINR(loftAmt);
+    document.getElementById('wLoftLbl').textContent = '+' + pcINR(loftAmt);
 
     let extra = 0;
     const addons = [];
-    if (document.getElementById('wcLoft').checked) { extra += loftAmt; addons.push('Loft'); }
-    if (document.getElementById('wcDrawers').checked) { extra += 7000; addons.push('2 Soft-Close Drawers'); }
-    if (document.getElementById('wcLights').checked) { extra += 6500; addons.push('LED Lights'); }
+    if (document.getElementById('wLoft').checked) { extra += loftAmt; addons.push('Loft'); }
+    if (document.getElementById('wDrawers').checked) { extra += 7000; addons.push('2 Soft-Close Drawers'); }
+    if (document.getElementById('wLights').checked) { extra += 6500; addons.push('LED Lights'); }
 
-    const total = base + extra;
-    document.getElementById('wcAreaTxt').textContent = `Area: ${area.toFixed(1)} sq.ft · Rate: ${wcINR(rate)}/sq.ft`;
-    document.getElementById('wcTotalTxt').textContent = wcINR(total);
+    const total = (area * rate) + extra;
+    const msg = `Hi Sarla Interior, I checked the Wardrobe Calculator:\n• Size: ${w}×${h} ft (${area.toFixed(1)} sq.ft)\n• Rate: ${pcINR(rate)}/sq.ft\n• Add-ons: ${addons.length ? addons.join(', ') : 'None'}\n• Estimate: ${pcINR(total)} (before GST)`;
+    setPcOutput(`Area: ${area.toFixed(1)} sq.ft · Rate: ${pcINR(rate)}/sq.ft`, total, msg);
+  }
 
-    const msg = [
-      'Hi Sarla Interior, I checked the Wardrobe Calculator on your website:',
-      `• Size: ${w} × ${h} ft (${area.toFixed(1)} sq.ft)`,
-      `• Rate: ${wcINR(rate)}/sq.ft`,
-      addons.length ? `• Add-ons: ${addons.join(', ')}` : '• Add-ons: None',
-      `• Estimate: ${wcINR(total)} (before GST)`
-    ].join('\n');
+  function calcKitchen() {
+    const mult = parseFloat(document.getElementById('kLayout').value) || 1;
+    const len = parseFloat(document.getElementById('kLen').value) || 0;
+    const mat = parseFloat(document.getElementById('kMat').value) || 0;
+    const fin = parseFloat(document.getElementById('kFin').value) || 0;
 
-    document.getElementById('wcWaLink').href =
-      'https://wa.me/917011919237?text=' + encodeURIComponent(msg);
+    // Approximate lower + wall cabinets = 5 sq.ft per running ft
+    const area = len * 5;
+    const rate = mat + fin;
+    let total = area * rate * mult;
+
+    const addons = [];
+    if (document.getElementById('kTall').checked) { total += 28000; addons.push('Tall Unit'); }
+    if (document.getElementById('kChimney').checked) { total += 22000; addons.push('Chimney & Hob'); }
+
+    const layoutName = document.getElementById('kLayout').options[document.getElementById('kLayout').selectedIndex].text;
+    const msg = `Hi Sarla Interior, I checked the Kitchen Calculator:\n• Layout: ${layoutName}\n• Length: ${len} rft (~${area} sq.ft cabinets)\n• Rate: ${pcINR(rate)}/sq.ft\n• Add-ons: ${addons.length ? addons.join(', ') : 'None'}\n• Estimate: ${pcINR(total)} (before GST)`;
+    setPcOutput(`${len} rft · ~${area} sq.ft cabinet area`, total, msg);
+  }
+
+  function calcFullHome() {
+    const sqft = parseFloat(document.getElementById('fType').value) || 0;
+    const pkgRate = parseFloat(document.getElementById('fPkg').value) || 0;
+    let rate = pkgRate;
+    const extras = [];
+    if (document.getElementById('fCeiling').checked) { rate += 110; extras.push('False Ceiling'); }
+    if (document.getElementById('fPaint').checked) { rate += 45; extras.push('Painting'); }
+
+    const total = sqft * rate;
+    const propName = document.getElementById('fType').options[document.getElementById('fType').selectedIndex].text;
+    const msg = `Hi Sarla Interior, I checked the Full Interior Calculator:\n• Property: ${propName}\n• Rate: ${pcINR(rate)}/sq.ft\n• Includes: ${extras.length ? extras.join(', ') : 'Base Woodwork'}\n• Estimate: ${pcINR(total)} (before GST)`;
+    setPcOutput(`${sqft} sq.ft · Rate: ${pcINR(rate)}/sq.ft`, total, msg);
   }
 </script>
 </body>
