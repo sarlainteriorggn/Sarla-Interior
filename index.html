@@ -699,37 +699,39 @@
         <label for="wType">Shutter Type</label>
         <select id="wType" onchange="calcWardrobe()">
           <option value="0">Hinged / Openable</option>
-          <option value="250">Sliding (+₹250/sq.ft)</option>
+          <option value="150">Sliding (+₹150/sq.ft)</option>
         </select>
       </div>
       <div class="pc-field">
         <label for="wMat">Core Material</label>
         <select id="wMat" onchange="calcWardrobe()">
-          <option value="1100">Commercial / MDF (₹1,100/sq.ft)</option>
-          <option value="1400" selected>BWR Plywood (₹1,400/sq.ft)</option>
-          <option value="1700">HDHMR / Marine BWP (₹1,700/sq.ft)</option>
+          <option value="850">Partical Board (₹850/sq.ft)</option>
+          <option value="950">Commercial / MDF (₹950/sq.ft)</option>
+          <option value="1200" selected>BWR Plywood (₹1,200/sq.ft)</option>
+          <option value="1400">HDHMR (₹1,400/sq.ft)</option>
+          <option value="1800">Marine BWP (₹1,800/sq.ft)</option>
         </select>
       </div>
       <div class="pc-field">
         <label for="wFin">Finish</label>
         <select id="wFin" onchange="calcWardrobe()">
           <option value="0" selected>Laminate (Included)</option>
-          <option value="350">Membrane / Veneer (+₹350/sq.ft)</option>
-          <option value="550">Acrylic (+₹550/sq.ft)</option>
-          <option value="750">PU / Profile Glass (+₹750/sq.ft)</option>
+          <option value="250">Membrane / Veneer (+₹250/sq.ft)</option>
+          <option value="350">Acrylic (+₹350/sq.ft)</option>
+          <option value="450">PU / Profile Glass (+₹450/sq.ft)</option>
         </select>
       </div>
       <label class="pc-check">
         <span><input type="checkbox" id="wLoft" onchange="calcWardrobe()" /> Loft Storage (2 ft)</span>
-        <span id="wLoftLbl" style="color:#b0b0b8;">+₹12,600</span>
+        <span id="wLoftLbl" style="color:#b0b0b8;">+₹9,600</span>
       </label>
       <label class="pc-check">
         <span><input type="checkbox" id="wDrawers" onchange="calcWardrobe()" /> 2 Soft-Close Drawers</span>
-        <span style="color:#b0b0b8;">+₹7,000</span>
+        <span style="color:#b0b0b8;">+₹5,000</span>
       </label>
       <label class="pc-check">
         <span><input type="checkbox" id="wLights" onchange="calcWardrobe()" /> LED Sensor Lights</span>
-        <span style="color:#b0b0b8;">+₹6,500</span>
+        <span style="color:#b0b0b8;">+₹5,500</span>
       </label>
     </div>
 
@@ -740,7 +742,8 @@
         <select id="kLayout" onchange="calcKitchen()">
           <option value="1">Straight Kitchen</option>
           <option value="1.1" selected>L-Shaped Kitchen</option>
-          <option value="1.2">Parallel / U-Shaped Kitchen</option>
+          <option value="1.2">Parallel Kitchen</option>
+          <option value="1.3">U-Shaped Kitchen</option>
         </select>
       </div>
       <div class="pc-field">
@@ -750,26 +753,26 @@
       <div class="pc-field">
         <label for="kMat">Cabinet Core Material</label>
         <select id="kMat" onchange="calcKitchen()">
-          <option value="1600">BWR Plywood (₹1,600/sq.ft)</option>
-          <option value="1950" selected>HDHMR Board (₹1,950/sq.ft)</option>
-          <option value="2300">Marine BWP / Stainless (₹2,300/sq.ft)</option>
+          <option value="1200">BWR Plywood (₹1,200/sq.ft)</option>
+          <option value="1550" selected>HDHMR Board (₹1,550/sq.ft)</option>
+          <option value="2100">Marine BWP / Stainless (₹2,100/sq.ft)</option>
         </select>
       </div>
       <div class="pc-field">
         <label for="kFin">Shutter Finish</label>
         <select id="kFin" onchange="calcKitchen()">
           <option value="0" selected>Matte / Gloss Laminate</option>
-          <option value="450">Acrylic (+₹450/sq.ft)</option>
-          <option value="700">PU Paint / Lacquered Glass (+₹700/sq.ft)</option>
+          <option value="350">Acrylic (+₹350/sq.ft)</option>
+          <option value="450">PU Paint / Lacquered Glass (+₹450/sq.ft)</option>
         </select>
       </div>
       <label class="pc-check">
         <span><input type="checkbox" id="kTall" onchange="calcKitchen()" /> Pantry / Tall Unit</span>
-        <span style="color:#b0b0b8;">+₹28,000</span>
+        <span style="color:#b0b0b8;">+₹21,000</span>
       </label>
       <label class="pc-check">
         <span><input type="checkbox" id="kChimney" onchange="calcKitchen()" /> Chimney &amp; Hob Provision</span>
-        <span style="color:#b0b0b8;">+₹22,000</span>
+        <span style="color:#b0b0b8;">+₹18,000</span>
       </label>
     </div>
 
@@ -778,18 +781,18 @@
       <div class="pc-field">
         <label for="fType">Property Type</label>
         <select id="fType" onchange="calcFullHome()">
-          <option value="800">1 BHK (approx. 800 sq.ft)</option>
-          <option value="1250">2 BHK (approx. 1,250 sq.ft)</option>
-          <option value="1800" selected>3 BHK (approx. 1,800 sq.ft)</option>
-          <option value="2600">4 BHK / Builder Floor (2,600 sq.ft)</option>
+          <option value="700">1 BHK (approx. 700 sq.ft)</option>
+          <option value="1150">2 BHK (approx. 1,150 sq.ft)</option>
+          <option value="1600" selected>3 BHK (approx. 1,600 sq.ft)</option>
+          <option value="2300">4 BHK / Builder Floor (2,300 sq.ft)</option>
         </select>
       </div>
       <div class="pc-field">
         <label for="fPkg">Interior Package</label>
         <select id="fPkg" onchange="calcFullHome()">
-          <option value="1100">Essential (₹1,100/sq.ft — Laminate, basic ceiling)</option>
-          <option value="1500" selected>Premium (₹1,500/sq.ft — Acrylic/Veneer, lighting)</option>
-          <option value="2100">Luxury (₹2,100/sq.ft — PU, panelling, bespoke)</option>
+          <option value="900">Essential (₹900/sq.ft — Laminate, basic ceiling)</option>
+          <option value="1300" selected>Premium (₹1,300/sq.ft — Acrylic/Veneer, lighting)</option>
+          <option value="1900">Luxury (₹1,900/sq.ft — PU, panelling, bespoke)</option>
         </select>
       </div>
       <label class="pc-check">
@@ -811,22 +814,25 @@
         </div>
         <div class="pc-field">
           <label for="pHeight">Wall Height (ft)</label>
-          <input type="number" id="pHeight" value="9" min="3" max="15" step="0.5" oninput="calcPanelling()" />
+          <input type="number" id="pHeight" value="10" min="3" max="15" step="0.5" oninput="calcPanelling()" />
         </div>
       </div>
       <div class="pc-field">
         <label for="pStyle">Panelling Type &amp; Finish</label>
         <select id="pStyle" onchange="calcPanelling()">
-          <option value="280">WPC / Charcoal Fluted Louvers (₹280/sq.ft)</option>
-          <option value="420" selected>Plywood + Laminate / Moulding (₹420/sq.ft)</option>
-          <option value="650">Natural Veneer + Polish (₹650/sq.ft)</option>
-          <option value="850">UV Marble Sheet + Gold T-Patti (₹850/sq.ft)</option>
-          <option value="950">PU Finish / Acoustic Wood Slats (₹950/sq.ft)</option>
+          <option value="50">PVC Panels (₹50/sq.ft)</option>
+          <option value="55">PVC Fluted Louvers (₹55/sq.ft)</option>
+          <option value="95">WPC Louvers (₹95/sq.ft)</option>
+          <option value="200">Charcoal Fluted Louvers (₹200/sq.ft)</option>
+          <option value="350" selected>Plywood + Laminate / Moulding (₹350/sq.ft)</option>
+          <option value="550">Natural Veneer + Polish (₹550/sq.ft)</option>
+          <option value="180">UV Marble Sheet + Gold T-Patti (₹180/sq.ft)</option>
+          <option value="750">PU Finish / Acoustic Wood Slats (₹750/sq.ft)</option>
         </select>
       </div>
       <label class="pc-check">
         <span><input type="checkbox" id="pLed" onchange="calcPanelling()" /> Concealed LED Strip &amp; Profile</span>
-        <span style="color:#b0b0b8;">+₹4,500</span>
+        <span style="color:#b0b0b8;">+₹3,000</span>
       </label>
       <label class="pc-check">
         <span><input type="checkbox" id="pConsole" onchange="calcPanelling()" /> Floating TV Console Base</span>
@@ -843,15 +849,15 @@
       <div class="pc-field">
         <label for="cType">Ceiling Design &amp; Material</label>
         <select id="cType" onchange="calcCeiling()">
-          <option value="95">Plain Gypsum Board Ceiling (₹95/sq.ft)</option>
+          <option value="95">Plain Gypsum Board / PVC Ceiling (₹95/sq.ft)</option>
           <option value="125" selected>Peripheral Cove + Recessed Ceiling (₹125/sq.ft)</option>
           <option value="155">Multi-Layer Designer POP / Gypsum (₹155/sq.ft)</option>
-          <option value="220">Wooden / WPC Baffle Accent Ceiling (₹220/sq.ft)</option>
+          <option value="210">Wooden / WPC Baffle Accent Ceiling (₹210/sq.ft)</option>
         </select>
       </div>
       <label class="pc-check">
         <span><input type="checkbox" id="cLights" checked onchange="calcCeiling()" /> LED Spotlights &amp; Cove Strip</span>
-        <span style="color:#b0b0b8;">+₹35/sq.ft</span>
+        <span style="color:#b0b0b8;">+₹30/sq.ft</span>
       </label>
       <label class="pc-check">
         <span><input type="checkbox" id="cPaint" checked onchange="calcCeiling()" /> Putty &amp; Ceiling Paint Finish</span>
@@ -868,6 +874,7 @@
       <div class="pc-field">
         <label for="flType">Flooring Material (Supply + Laying)</label>
         <select id="flType" onchange="calcFlooring()">
+          <option value="35">PVC Vinyle Flooring (₹35/sq.ft)</option>
           <option value="130">Wooden Laminate Flooring (₹130/sq.ft)</option>
           <option value="165" selected>Vitrified Tiles 4×2 / 2×2 (₹165/sq.ft)</option>
           <option value="195">SPC Waterproof Vinyl Flooring (₹195/sq.ft)</option>
